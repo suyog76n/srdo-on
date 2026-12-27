@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>SRDO | Engineering Roster</title><link rel="stylesheet" href="style.css" /></head>
+<body>
+  <canvas id="starfield"></canvas><img class="page-bg" data-src="assets/astronix-astro.jpg" alt="Team Background" /><div class="bg-scrim"></div>
+  <header class="topbar"><a class="brand" href="index.html">SRDO Team</a><nav class="nav"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="cansat-3d.html">3D CanSat</a><a href="research.html">R&amp;D</a><a href="gallery.html">Gallery</a><a href="admin.html">Inbox</a><a href="login.html">Login</a></nav></header>
+  <main class="section"><h2>Engineering Roster</h2><div id="teamGrid" class="team-grid"></div></main>
+  <script src="space.js"></script>
+  <script type="module">
+    import { hydrateMedia } from "./media.js"; import { sanitizeText } from "./firewall.js"; hydrateMedia();
+    const ROSTER = [
+      { name: "Suyog Patil", role: "Founder & Chief Engineer" },
+      { name: "Suchit Patil", role: "Propulsion & Field Systems" },
+      { name: "Sushant Patil", role: "Defense & Telemetry Lead" },
+      { name: "Zishan Shaikh", role: "Autonomous Rover Systems" },
+      { name: "Gitansh", role: "Safety & Sensor Systems" },
+      { name: "Om", role: "Ground Operations" }
+    ];
+    const grid = document.getElementById("teamGrid");
+    const paint = (list) => { grid.innerHTML = list.map((m) => `<article class="member"><span>${sanitizeText(m.role || "Engineering")}</span><strong>${sanitizeText(m.name || "Member")}</strong></article>`).join(""); };
+    paint(ROSTER);
+    fetch("./team.json?v=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (Array.isArray(d) && d.length) paint(d); }).catch(() => {});
+  </script>
+</body></html>

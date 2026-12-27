@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>SRDO | Missions</title><link rel="stylesheet" href="style.css" /></head>
+<body>
+  <canvas id="starfield"></canvas><img class="page-bg" data-src="assets/spaceship-hero.jpg" alt="Missions BG" /><div class="bg-scrim"></div>
+  <header class="topbar"><a class="brand" href="index.html">SRDO</a><nav class="nav"><a href="index.html">Home</a><a href="cansat-3d.html">3D CanSat</a><a href="research.html">R&amp;D</a><a href="rideshare.html">Rideshare</a><a href="gallery.html">Gallery</a><a href="team.html">Team</a><a href="admin.html">Inbox</a><a href="login.html">Login</a></nav></header>
+  <main class="section"><h2>Active Missions</h2><div id="missionsGrid" class="grid"></div></main>
+  <script src="space.js"></script>
+  <script type="module">
+    import { hydrateMedia } from "./media.js"; import { sanitizeText } from "./firewall.js";
+    const FALLBACK = [
+      { name: "Aero Light", status: "ACTIVE", summary: "Canard stabilization & recovery booster.", img: "assets/rocket.png" },
+      { name: "SRDO-2 CanSat", status: "TESTING", summary: "Single-board telemetry, IMU & barometric bus.", img: "assets/featured.png" },
+      { name: "Rideshare", status: "OPEN", summary: "Secondary payload bay & orbital integration.", img: "assets/astro.png" }
+    ];
+    const grid = document.getElementById("missionsGrid");
+    const draw = (items) => {
+      grid.innerHTML = items.map((m, i) => `<article class="mission-hero-card"><img data-src="${sanitizeText(m.img || FALLBACK[i % 3].img)}" alt="${sanitizeText(m.name)}" /><div><span class="kicker">${sanitizeText(m.status)}</span><h3>${sanitizeText(m.name)}</h3><p>${sanitizeText(m.summary)}</p></div></article>`).join("");
+      hydrateMedia();
+    };
+    draw(FALLBACK);
+    fetch("./missions.json?v=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (Array.isArray(d) && d.length) draw(d); }).catch(() => {});
+  </script>
+</body></html>

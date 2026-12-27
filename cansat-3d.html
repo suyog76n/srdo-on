@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>SRDO | 3D CanSat</title><link rel="stylesheet" href="style.css" /></head>
+<body>
+  <canvas id="starfield"></canvas><img class="page-bg" data-src="assets/cansat-board.jpg" alt="CanSat BG" /><div class="bg-scrim"></div>
+  <header class="topbar"><a class="brand" href="index.html">SRDO 3D</a><nav class="nav"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="gallery.html">Gallery</a><a href="admin.html">Inbox</a></nav></header>
+  <main class="section">
+    <div class="actions" style="justify-content:space-between;align-items:center;margin-bottom:20px;"><h2 style="margin:0;">CanSat 3D Assembly</h2><div class="actions"><button id="explodeBtn" class="btn-ghost" type="button">Explode</button><button id="resetBtn" class="btn-ghost" type="button">Lock &amp; Orbit</button></div></div>
+    <div id="viewer3d" style="width:100%;height:560px;min-height:420px;border:1px solid var(--line);background:#030711;touch-action:none;"></div>
+  </main>
+  <script src="space.js"></script><script type="module">import { hydrateMedia } from "./media.js"; hydrateMedia();</script><script type="module" src="cansat-viewer.js"></script>
+</body></html>

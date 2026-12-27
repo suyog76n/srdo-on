@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telemetry HUD | SRDO Official</title>
+  <meta name="description" content="Aero Light telemetry simulation HUD for SRDO Official.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="index.html" class="brand">SRDO<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aero-light.html">Aero Light</a></li>
+        <li><a href="telemetry.html">Telemetry</a></li>
+        <li><a href="missions.html">Missions</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <span class="tag">HUD Mode: Simulated Stream (Static Host)</span>
+    <h1 style="font-size: clamp(2rem, 4vw, 3.2rem); margin: 14px 0 10px; letter-spacing: 2px;">AERO LIGHT TELEMETRY HUD</h1>
+    <p style="color: var(--muted); margin-bottom: 20px;">
+      GitHub Pages runs static files, so live RF packets require a cloud/ground bridge later. Use the simulator below to preview HUD telemetry.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><strong id="altVal">0.0 m</strong><span>BMP280 Altitude</span></div>
+      <div class="stat"><strong id="tempVal">0.0 °C</strong><span>DHT11 Weather Cast</span></div>
+      <div class="stat"><strong id="tiltVal">0.0°</strong><span>MPU6050 Tilt</span></div>
+      <div class="stat"><strong id="servoVal">LOCKED</strong><span>Parachute Servo</span></div>
+    </div>
+
+    <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+      <button class="btn" id="toggleSim">Start Telemetry HUD</button>
+      <span class="badge warn" id="linkStatus">nRF LINK: STANDBY</span>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 SRDO Official. All Rights Reserved.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aero Light Mission &amp; Research Paper | SRDO Official</title>
+  <meta name="description" content="Aero Light live state-level aerospace project and technical research paper by SRDO Official.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="space-canvas"></canvas>
+
+  <header>
+    <nav class="nav">
+      <a href="index.html" class="brand">SRDO<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aero-light.html">Aero Light</a></li>
+        <li><a href="telemetry.html">Telemetry</a></li>
+        <li><a href="missions.html">Missions</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <span class="tag">Live State-Level Flight System</span>
+    <h1 style="font-size: clamp(2.1rem, 4.5vw, 3.5rem); margin: 14px 0 10px; letter-spacing: 2px;">AERO LIGHT MISSION</h1>
+    <p style="color: var(--muted); max-width: 880px; margin-bottom: 28px;">
+      SRDO's only currently live competition hardware build: <strong>ESP32-S3 CAM</strong>, <strong>nRF module</strong>,
+      <strong>parachute deployment servo</strong>, <strong>DHT11 weather casting</strong>, <strong>BMP280</strong>,
+      <strong>MPU6050</strong>, <strong>buzzer</strong>, and <strong>dual LEDs</strong>.
+    </p>
+
+    <div class="grid" style="margin-bottom: 44px;">
+      <div class="card">
+        <h3>Compute &amp; Imaging</h3>
+        <p>ESP32-S3 controller with onboard camera for visual capture and mission control.</p>
+        <span class="badge">LIVE</span>
+      </div>
+      <div class="card">
+        <h3>Sensors &amp; Weather</h3>
+        <p>MPU6050 orientation, BMP280 barometric altitude/pressure, and DHT11 weather casting.</p>
+        <span class="badge">SENSOR SUITE</span>
+      </div>
+      <div class="card">
+        <h3>Recovery &amp; Alerts</h3>
+        <p>nRF wireless link, servo-actuated parachute deployment, buzzer, and 2 LEDs.</p>
+        <span class="badge">RECOVERY</span>
+      </div>
+    </div>
+
+    <section class="card" style="padding: 32px;">
+      <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:18px;">
+        <div>
+          <span class="tag" style="margin-bottom:8px;">Technical Paper — SRDO-AL-2026-01</span>
+          <h2 style="font-size: 1.65rem;">Design &amp; Avionics Architecture of the Aero Light Flight System</h2>
+          <p style="color: var(--muted); font-size: 0.92rem;">Authors: Suyog Pravin Patil (Co-Leader, SRDO) &amp; SRDO Engineering Team</p>
+        </div>
+        <button class="btn" onclick="window.print()">Save / Print PDF</button>
+      </div>
+
+      <h3 style="margin-top:16px;">1. Abstract</h3>
+      <p>
+        Aero Light is a student-engineered state-level aerospace prototype designed to integrate compact onboard
+        imaging, environmental weather casting, inertial/barometric sensing, wireless nRF communication, and
+        deterministic servo-based parachute recovery without legacy CanSat payload constraints.
+      </p>
+
+      <h3 style="margin-top:18px;">2. System Architecture</h3>
+      <p>
+        The avionics stack centers on an ESP32-S3 camera-capable microcontroller interfacing with an MPU6050
+        inertial measurement unit, BMP280 pressure/altitude sensor, and DHT11 weather sensor. Visual and audio
+        status feedback is provided via dual LEDs and a buzzer, while an nRF module handles telemetry transfer.
+      </p>
+
+      <h3 style="margin-top:18px;">3. Recovery &amp; Safety Logic</h3>
+      <p>
+        Flight-state monitoring evaluates tilt and descent conditions to command a recovery servo for parachute
+        deployment, paired with audible/visual post-landing beacons to assist rapid airframe retrieval.
+      </p>
+
+      <h3 style="margin-top:18px;">4. Archive Context</h3>
+      <p>
+        While Aero Light represents SRDO's sole live competition build, 50+ earlier rocket and electronics builds
+        are preserved in the archive for reference and iterative learning.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 SRDO Official. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="space.js"></script>
+</body>
+</html>

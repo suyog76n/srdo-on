@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>SRDO | Login</title><link rel="stylesheet" href="style.css" /></head>
+<body>
+  <canvas id="starfield"></canvas><img class="page-bg" data-src="assets/spaceship-hero.jpg" alt="Login BG" /><div class="bg-scrim"></div>
+  <header class="topbar"><a class="brand" href="index.html">SRDO</a><nav class="nav"><a href="index.html">Home</a><a href="admin.html">Inbox</a></nav></header>
+  <main class="section" style="min-height:100vh;display:grid;place-items:center;">
+    <div class="tx-form" style="width:min(94vw,440px);border:1px solid var(--line);padding:26px;background:#04070e;">
+      <p class="kicker">Member Access</p><h2>Mission Login</h2><p id="status" class="sub" style="margin:0;">Logged out</p>
+      <input type="text" id="memberName" placeholder="Member Name" maxlength="40" /><input type="password" id="accessCode" placeholder="Access Code" maxlength="40" />
+      <div class="actions"><button id="loginBtn" class="btn-ghost" type="button">Login</button><button id="logoutBtn" class="btn-ghost" type="button">Logout</button></div>
+    </div>
+  </main>
+  <script src="space.js"></script>
+  <script type="module">
+    import { hydrateMedia } from "./media.js"; import { setMember, clearMember, getMember } from "./auth.js"; import { sanitizeText, inspectPayload } from "./firewall.js";
+    hydrateMedia(); const status = document.getElementById("status"), input = document.getElementById("memberName");
+    const refresh = () => { const u = getMember(); status.textContent = u ? `Active: ${u}` : "Logged out"; };
+    document.getElementById("loginBtn").onclick = () => { const chk = inspectPayload(input.value); if (!chk.allowed) return alert(chk.reason); setMember(sanitizeText(input.value || "SRDO Member").slice(0, 40)); input.value = ""; refresh(); };
+    document.getElementById("logoutBtn").onclick = () => { clearMember(); refresh(); }; refresh();
+  </script>
+</body></html>

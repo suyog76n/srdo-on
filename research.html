@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>SRDO | R&amp;D</title><link rel="stylesheet" href="style.css" /></head>
+<body>
+  <canvas id="starfield"></canvas><img class="page-bg" data-src="assets/cansat-board.jpg" alt="R&amp;D BG" /><div class="bg-scrim"></div>
+  <header class="topbar"><a class="brand" href="index.html">SRDO R&amp;D</a><nav class="nav"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="team.html">Team</a><a href="admin.html">Inbox</a></nav></header>
+  <main class="section"><h2>Research &amp; Development</h2><div id="researchGrid" class="grid"></div></main>
+  <script src="space.js"></script>
+  <script type="module">
+    import { hydrateMedia } from "./media.js"; import { sanitizeText } from "./firewall.js"; hydrateMedia();
+    const FALLBACK = [
+      { area: "Canard Aerodynamics", detail: "Fin alignment & flight stability envelope." },
+      { area: "Telemetry Link", detail: "Low-latency wireless packet logging." },
+      { area: "Avionics PCB", detail: "Modular sensor carrier & fault isolation." }
+    ];
+    const grid = document.getElementById("researchGrid");
+    const draw = (items) => { grid.innerHTML = items.map((x) => `<article class="card"><div class="card-body"><span class="kicker">R&amp;D Module</span><h3>${sanitizeText(x.area)}</h3><p>${sanitizeText(x.detail)}</p></div></article>`).join(""); };
+    draw(FALLBACK);
+    fetch("./research.json?v=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (Array.isArray(d) && d.length) draw(d); }).catch(() => {});
+  </script>
+</body></html>

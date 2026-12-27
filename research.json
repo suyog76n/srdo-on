@@ -1,0 +1,5 @@
+[
+  { "area": "Canard Aerodynamics", "detail": "Fin alignment & flight stability envelope." },
+  { "area": "Telemetry Link", "detail": "Low-latency wireless packet logging." },
+  { "area": "Avionics PCB", "detail": "Modular sensor carrier & fault isolation." }
+]

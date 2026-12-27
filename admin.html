@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>SRDO | Admin Inbox</title><link rel="stylesheet" href="style.css" />
+<style>#inboxGrid .card::after, #fwGrid .card::after { display: none; }</style></head>
+<body>
+  <canvas id="starfield"></canvas><img class="page-bg" data-src="assets/cansat-board.jpg" alt="Admin BG" /><div class="bg-scrim"></div>
+  <header class="topbar"><a class="brand" href="index.html">SRDO Inbox</a><nav class="nav"><a href="index.html">Home</a><a href="login.html">Login</a></nav></header>
+  <main class="section">
+    <div class="actions" style="justify-content:space-between;align-items:center;margin-bottom:20px;"><h2 style="margin:0;">Transmissions</h2><button id="clearBtn" class="btn-ghost" type="button">Clear Inbox</button></div>
+    <div id="inboxGrid" class="grid"></div>
+    <h2 style="margin-top:48px;">Firewall Alerts</h2><div id="fwGrid" class="grid"></div>
+  </main>
+  <script src="space.js"></script>
+  <script type="module">
+    import { hydrateMedia } from "./media.js"; import { sanitizeText, getFirewallLogs } from "./firewall.js"; hydrateMedia();
+    const KEY = "srdo_messages_v1", inbox = document.getElementById("inboxGrid"), fw = document.getElementById("fwGrid");
+    function safeImgSrc(src = "") {
+      const s = String(src).trim();
+      return /^(assets\/|\.\/assets\/|https?:\/\/|data:image\/(png|jpeg|jpg|webp);base64,)/i.test(s) ? s : "";
+    }
+    function render() {
+      const msgs = JSON.parse(localStorage.getItem(KEY) || "[]");
+      inbox.innerHTML = msgs.length ? msgs.map((m) => {
+        const imgUrl = safeImgSrc(m.image || m.photo || "");
+        const imgHtml = imgUrl ? `<img src="${sanitizeText(imgUrl)}" alt="Attachment" style="position:static;height:180px;width:100%;object-fit:cover;filter:none;margin-bottom:10px;" />` : "";
+        return `<article class="card" style="display:block;min-height:auto;"><div class="card-body"><span class="kicker">${sanitizeText(m.time || "")}</span><h3>${sanitizeText(m.title || "Transmission")}</h3>${imgHtml}<p>${sanitizeText(m.body || "")}</p><small>${sanitizeText(m.name || "Operator")}</small></div></article>`;
+      }).join("") : "<p class='sub'>No transmissions recorded.</p>";
+      const logs = getFirewallLogs();
+      fw.innerHTML = logs.length ? logs.map((l) => `<article class="card" style="display:block;min-height:auto;"><div class="card-body"><span class="kicker">${sanitizeText(l.time || "")}</span><h3>Blocked</h3><p>${sanitizeText(l.reason || "")}</p></div></article>`).join("") : "<p class='sub'>No firewall alerts.</p>";
+    }
+    document.getElementById("clearBtn")?.addEventListener("click", () => { localStorage.removeItem(KEY); render(); });
+    render();
+  </script>
+</body></html>

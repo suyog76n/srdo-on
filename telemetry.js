@@ -1,0 +1,1 @@
+export const mockTelemetryFrame = () => ({ altitude_m: 1240, pitch_deg: 2.4, battery_v: 7.82, link: "NOMINAL" });

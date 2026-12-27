@@ -1,0 +1,5 @@
+[
+  { "name": "Aero Light", "summary": "Canard stabilization & recovery booster.", "status": "ACTIVE", "img": "assets/rocket.png" },
+  { "name": "SRDO-2 CanSat", "summary": "Single-board telemetry, IMU & barometric bus.", "status": "TESTING", "img": "assets/featured.png" },
+  { "name": "Rideshare", "summary": "Secondary payload bay & orbital integration.", "status": "OPEN", "img": "assets/astro.png" }
+]

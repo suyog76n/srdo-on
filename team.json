@@ -1,0 +1,8 @@
+[
+  { "name": "Suyog Patil", "role": "Founder & Chief Engineer" },
+  { "name": "Suchit Patil", "role": "Propulsion & Field Systems" },
+  { "name": "Sushant Patil", "role": "Defense & Telemetry Lead" },
+  { "name": "Zishan Shaikh", "role": "Autonomous Rover Systems" },
+  { "name": "Gitansh", "role": "Safety & Sensor Systems" },
+  { "name": "Om", "role": "Ground Operations" }
+]

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https:;" />
+  <title>SRDO | Flight &amp; Orbital Operations</title><link rel="manifest" href="manifest.json" /><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <img class="page-bg" data-src="assets/spaceship-hero.jpg" alt="Launch Vehicle Background" />
+  <div class="bg-scrim"></div>
+  <header class="topbar"><a class="brand" href="index.html">SRDO</a><nav class="nav"><a href="missions.html">Missions</a><a href="cansat-3d.html">3D CanSat</a><a href="research.html">R&amp;D</a><a href="rideshare.html">Rideshare</a><a href="gallery.html">Gallery</a><a href="team.html">Team</a><a href="admin.html">Inbox</a><a href="login.html">Login</a><a href="privacy.html">Privacy</a></nav></header>
+  <section class="hero"><div class="hero-box">
+    <p class="kicker">Founder &amp; Chief Engineer: Suyog Patil</p>
+    <h1>Aero Light<br />Flight Test</h1>
+    <p id="telemText" class="sub">Telemetry initializing...</p>
+    <div class="actions"><a href="cansat-3d.html" class="btn-ghost">Open 3D CanSat</a><a href="#msg-sec" class="btn-ghost">Transmit</a></div>
+  </div></section>
+  <section class="section">
+    <h2>Mission Dashboard</h2>
+    <div class="kpi-strip">
+      <div class="kpi"><span class="kicker">Command</span><strong>NOMINAL</strong></div>
+      <div class="kpi"><span class="kicker">Active Bus</span><strong>SRDO-2 CanSat</strong></div>
+      <div class="kpi"><span class="kicker">Security</span><strong>CSP + Firewall</strong></div>
+      <div class="kpi"><span class="kicker">Crew Roster</span><strong>6 Members</strong></div>
+    </div>
+    <div class="nasa-strip">
+      <article class="nasa-tile"><img data-src="assets/nasa-moon.jpg" alt="Featured Article" /><div><span class="kicker">Article</span><h3>Lunar Drones &amp; Stack Rollout</h3></div></article>
+      <article class="nasa-tile"><img data-src="assets/nasa-science.jpg" alt="Science Missions" /><div><span class="kicker">Science</span><h3>Planetary &amp; Orbit Telemetry</h3></div></article>
+      <article class="nasa-tile"><img data-src="assets/spacewalk-103.jpg" alt="EVA Operations" /><div><span class="kicker">Live Ops</span><h3>EVA &amp; Thermal Checkout</h3></div></article>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Architecture Briefing</h2>
+    <div class="split-list">
+      <article class="split-row"><img data-src="assets/spaceship-hero.jpg" alt="Launch Vehicle" /><div class="split-info"><span class="kicker">Vehicle 01</span><h3>Heavy Booster &amp; Recovery</h3><p>Launch tower reference, stage telemetry, and Aero Light flight checks.</p></div></article>
+      <article class="split-row"><img data-src="assets/astronix-astro.jpg" alt="Avionics & Crew" /><div class="split-info"><span class="kicker">Avionics</span><h3>Safety-Critical Networks</h3><p>Redundant guidance loops and crew flight-control verification.</p></div></article>
+      <article class="split-row"><img data-src="assets/cansat-board.jpg" alt="Single-Board Spacecraft" /><div class="split-info"><span class="kicker">Payload 02</span><h3>SRDO-2 CanSat Bus</h3><p>Single-board flight computer with IMU and barometric sensors.</p></div></article>
+    </div>
+  </section>
+  <section id="msg-sec" class="section">
+    <h2>Secure Transmission</h2>
+    <form id="msgForm" class="tx-form">
+      <input type="text" id="websiteTrap" class="hp" tabindex="-1" autocomplete="off" />
+      <input type="text" id="senderName" placeholder="Sender Name" maxlength="60" required />
+      <input type="text" id="ideaTitle" placeholder="Subject / Payload Brief" maxlength="120" required />
+      <textarea id="msgText" rows="4" placeholder="Transmission details..." maxlength="1500" required></textarea>
+      <input type="file" id="msgPhoto" accept="image/png,image/jpeg,image/webp" />
+      <button type="submit" class="btn-ghost">Transmit</button>
+    </form>
+  </section>
+  <script src="space.js"></script>
+  <script type="module">
+    import { hydrateMedia } from "./media.js"; import { mockTelemetryFrame } from "./telemetry.js";
+    hydrateMedia(); const t = mockTelemetryFrame();
+    document.getElementById("telemText").textContent = `ALT ${t.altitude_m}m • PITCH ${t.pitch_deg} deg • BAT ${t.battery_v}V • ${t.link}`;
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+  </script>
+  <script type="module" src="script.js"></script>
+</body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://suyog76n.github.io/srdo-official-/sitemap.xml
